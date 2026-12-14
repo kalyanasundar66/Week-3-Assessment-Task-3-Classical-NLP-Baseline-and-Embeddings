@@ -342,23 +342,14 @@ The results demonstrate that both traditional statistical features and semantic 
 - pip
 - Internet connection for downloading the pre-trained GloVe vectors and, when needed, the 20 Newsgroups dataset.
 
-### Step 1: Clone the Repository
 
-```powershell
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
+# Step 1: Clone the GitHub repository
 
-```powershell
-cd "Classical NLP Baseline and Embeddings"
-```
+git clone https://github.com/kalyanasundar66/Week-3-Assessment-Task-3-Classical-NLP-Baseline-and-Embeddings.git
 
-Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual repository URL.
+# Step 2: Navigate into the project folder
+cd Week-3-Assessment-Task-3-Classical-NLP-Baseline-and-Embeddings
 
-### Step 2: Create a Virtual Environment
-
-```powershell
-py -3.11 -m venv .venv
-```
 
 ### Step 3: Activate the Virtual Environment
 
