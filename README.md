@@ -343,11 +343,11 @@ The results demonstrate that both traditional statistical features and semantic 
 - Internet connection for downloading the pre-trained GloVe vectors and, when needed, the 20 Newsgroups dataset.
 
 
-# Step 1: Clone the GitHub repository
+### Step 1: Clone the GitHub repository
 
 git clone https://github.com/kalyanasundar66/Week-3-Assessment-Task-3-Classical-NLP-Baseline-and-Embeddings.git
 
-# Step 2: Navigate into the project folder
+### Step 2: Navigate into the project folder
 cd Week-3-Assessment-Task-3-Classical-NLP-Baseline-and-Embeddings
 
 
