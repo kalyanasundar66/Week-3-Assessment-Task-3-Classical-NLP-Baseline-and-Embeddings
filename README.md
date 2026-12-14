@@ -37,6 +37,7 @@ The objective is to build a complete classical NLP pipeline and compare two text
 - Scikit-learn
 - Matplotlib
 - Gensim
+- SciPy
 - TF-IDF Vectorizer
 - Logistic Regression
 - GloVe Word Embeddings
@@ -58,11 +59,9 @@ Classical NLP Baseline and Embeddings/
 |
 |-- dataset.py
 |-- preprocessing.py
-|-- baseline_model.py
 |-- train_tfidf.py
 |-- embeddings.py
 |-- main.py
-|-- baseline_results.csv
 |-- requirements.txt
 |-- README.md
 |-- .gitignore
@@ -74,11 +73,10 @@ Classical NLP Baseline and Embeddings/
 |---|---|
 | `dataset.py` | Creates the labelled text dataset |
 | `preprocessing.py` | Cleans and tokenizes text |
-| `baseline_model.py` | Runs the standalone TF-IDF baseline |
-| `train_tfidf.py` | Trains and evaluates the integrated TF-IDF model |
+| `train_tfidf.py` | Trains and evaluates the TF-IDF model |
 | `embeddings.py` | Loads GloVe and evaluates sentence embeddings |
 | `main.py` | Executes the complete NLP pipeline |
-| `requirements.txt` | Lists project dependencies |
+| `requirements.txt` | Lists pinned project dependencies |
 
 ---
 
@@ -97,6 +95,7 @@ The 20 Newsgroups dataset was used to create a labelled text classification data
 - Tokenized text.
 - Removed duplicate text samples.
 - Retained documents containing at least five words.
+- Limited each document to its first 50 words to create short-text samples.
 
 ### Dataset Statistics
 
@@ -107,6 +106,7 @@ The 20 Newsgroups dataset was used to create a labelled text classification data
 | Training samples | 2,818 |
 | Testing samples | 705 |
 | Test split | 20% |
+| Maximum document length | 50 words |
 
 A stratified train-test split was performed using:
 
@@ -135,6 +135,7 @@ The first experiment uses a TF-IDF vectorizer combined with Logistic Regression.
 | N-gram range | (1, 2) |
 | Minimum document frequency | 2 |
 | Sublinear TF | True |
+| Stop-word removal | English |
 | Classifier | Logistic Regression |
 | Maximum iterations | 1,000 |
 | Class weighting | Balanced |
@@ -143,8 +144,8 @@ The first experiment uses a TF-IDF vectorizer combined with Logistic Regression.
 
 | Metric | Result |
 |---|---:|
-| Accuracy | **84.40%** |
-| Macro F1-score | **0.8420** |
+| Accuracy | **88.94%** |
+| Macro F1-score | **0.8864** |
 
 ### Confusion Matrix
 
@@ -152,20 +153,20 @@ Rows represent actual classes and columns represent predicted classes.
 
 | Actual / Predicted | Graphics | Baseball | Medical | Politics |
 |---|---:|---:|---:|---:|
-| Graphics | 161 | 6 | 10 | 8 |
-| Baseball | 8 | 161 | 9 | 8 |
-| Medical | 9 | 8 | 153 | 16 |
-| Politics | 4 | 10 | 14 | 120 |
+| Graphics | 170 | 2 | 7 | 6 |
+| Baseball | 5 | 165 | 4 | 12 |
+| Medical | 5 | 1 | 168 | 12 |
+| Politics | 4 | 7 | 13 | 124 |
 
 ### Classification Report
 
 | Class | Precision | Recall | F1-score |
 |---|---:|---:|---:|
-| comp.graphics | 0.88 | 0.87 | 0.88 |
-| rec.sport.baseball | 0.87 | 0.87 | 0.87 |
-| sci.med | 0.82 | 0.82 | 0.82 |
-| talk.politics.misc | 0.79 | 0.81 | 0.80 |
-| **Macro Average** | **0.84** | **0.84** | **0.84** |
+| comp.graphics | 0.92 | 0.92 | 0.92 |
+| rec.sport.baseball | 0.94 | 0.89 | 0.91 |
+| sci.med | 0.88 | 0.90 | 0.89 |
+| talk.politics.misc | 0.81 | 0.84 | 0.82 |
+| **Macro Average** | **0.89** | **0.89** | **0.89** |
 
 ### Top 10 Important Words Per Class
 
@@ -174,54 +175,54 @@ The following features were extracted from the Logistic Regression model coeffic
 **comp.graphics**
 
 1. graphics
-2. file
-3. computer
+2. computer
+3. file
 4. image
 5. d
-6. x
-7. files
+6. files
+7. x
 8. program
-9. bit
-10. format
+9. looking
+10. images
 
 **rec.sport.baseball**
 
-1. he
+1. game
 2. baseball
-3. game
+3. year
 4. team
 5. games
-6. year
+6. hit
 7. players
-8. his
-9. hit
-10. season
+8. season
+9. play
+10. player
 
 **sci.med**
 
-1. my
-2. doctor
-3. medical
-4. msg
-5. disease
-6. she
-7. is
-8. of
-9. food
-10. blood
+1. doctor
+2. medical
+3. msg
+4. disease
+5. friend
+6. food
+7. blood
+8. treatment
+9. sci
+10. cancer
 
 **talk.politics.misc**
 
 1. government
 2. clinton
 3. people
-4. you
-5. were
-6. we
-7. men
-8. mr
-9. that
-10. homosexuals
+4. batf
+5. men
+6. homosexuals
+7. homosexual
+8. law
+9. mr
+10. president
 
 ---
 
@@ -301,16 +302,17 @@ Both models were evaluated using the same training and testing split.
 
 | Evaluation Metric | TF-IDF | GloVe |
 |---|---:|---:|
-| Accuracy | 84.40% | **85.11%** |
-| Macro F1-score | 0.8420 | **0.8478** |
+| Accuracy | **88.94%** | 85.11% |
+| Macro F1-score | **0.8864** | 0.8478 |
 
 ### Interpretation
 
 **TF-IDF Model**
 
-- Achieved 84.40% accuracy.
-- Achieved a Macro F1-score of 0.8420.
+- Achieved 88.94% accuracy.
+- Achieved a Macro F1-score of 0.8864.
 - Identifies important words and phrases based on their frequency and importance within documents.
+- English stop-word removal helps reduce uninformative features.
 - Provides a strong traditional NLP baseline.
 
 **GloVe Model**
@@ -323,14 +325,14 @@ Both models were evaluated using the same training and testing split.
 
 ### Key Findings
 
-GloVe outperformed TF-IDF by:
+TF-IDF outperformed averaged GloVe sentence vectors by:
 
-- **0.71 percentage points** in accuracy.
-- **0.0058** in Macro F1-score.
+- **3.83 percentage points** in accuracy.
+- **0.0386** in Macro F1-score.
 
-In this experiment, averaged GloVe sentence vectors achieved slightly better classification performance than TF-IDF.
+TF-IDF performed better in this experiment because it preserves distinctive keywords and phrases that are useful for topic classification.
 
-The results demonstrate that both traditional statistical features and semantic word representations can be effective for multi-class text classification.
+Averaging word vectors loses word order and can dilute distinctive keywords, which may reduce classification performance.
 
 ---
 
@@ -342,22 +344,31 @@ The results demonstrate that both traditional statistical features and semantic 
 - pip
 - Internet connection for downloading the pre-trained GloVe vectors and, when needed, the 20 Newsgroups dataset.
 
+### Step 1: Clone the Repository
 
-### Step 1: Clone the GitHub repository
-
+```powershell
 git clone https://github.com/kalyanasundar66/Week-3-Assessment-Task-3-Classical-NLP-Baseline-and-Embeddings.git
+```
 
-### Step 2: Navigate into the project folder
-cd Week-3-Assessment-Task-3-Classical-NLP-Baseline-and-Embeddings
+### Step 2: Navigate to the Project Folder
 
+```powershell
+cd "Week-3-Assessment-Task-3-Classical-NLP-Baseline-and-Embeddings"
+```
 
-### Step 3: Activate the Virtual Environment
+### Step 3: Create a Virtual Environment
+
+```powershell
+python -m venv .venv
+```
+
+### Step 4: Activate the Virtual Environment
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### Step 4: Install Dependencies
+### Step 5: Install Dependencies
 
 ```powershell
 python -m pip install --upgrade pip
@@ -367,7 +378,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### Step 5: Run the Complete Project
+### Step 6: Run the Complete Project
 
 ```powershell
 python main.py
@@ -397,8 +408,9 @@ If the dataset is not present, generate it using the dataset preparation script 
 - Natural Language Processing (NLP)
 - Text preprocessing
 - Tokenization
-- Labelled text classification
+- Short-text classification
 - TF-IDF feature extraction
+- Stop-word removal
 - Logistic Regression
 - Accuracy and Macro F1 evaluation
 - Confusion matrix analysis
@@ -419,14 +431,15 @@ Successfully implemented and executed a complete classical NLP classification pi
 
 | Result | Outcome |
 |---|---|
-| TF-IDF Accuracy | 84.40% |
+| TF-IDF Accuracy | **88.94%** |
 | GloVe Accuracy | 85.11% |
-| TF-IDF Macro F1 | 0.8420 |
+| TF-IDF Macro F1 | **0.8864** |
 | GloVe Macro F1 | 0.8478 |
 | Word Analogy | queen |
 | Dataset Samples | 3,523 |
 | Classification Categories | 4 |
+| Maximum document length | 50 words |
 
 **Assessment Status: Completed**
 
-Both models were evaluated on the same train-test split, and GloVe achieved slightly better results in this experiment.
+Both models were evaluated on the same train-test split. TF-IDF achieved better classification performance than averaged GloVe sentence vectors in this experiment.

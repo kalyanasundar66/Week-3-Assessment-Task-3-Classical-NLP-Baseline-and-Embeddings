@@ -37,13 +37,14 @@ def run_tfidf():
         (
             "tfidf",
             TfidfVectorizer(
-                tokenizer=clean_and_tokenize,
-                token_pattern=None,
-                max_features=20000,
-                ngram_range=(1, 2),
-                min_df=2,
-                sublinear_tf=True
-            )
+         tokenizer=clean_and_tokenize,
+         token_pattern=None,
+         stop_words="english",
+         max_features=20000,
+         ngram_range=(1, 2),
+         min_df=2,
+          sublinear_tf=True
+         )
         ),
         (
             "classifier",
