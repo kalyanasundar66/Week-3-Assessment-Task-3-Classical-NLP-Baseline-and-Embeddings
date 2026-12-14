@@ -1,0 +1,36 @@
+{
+    "accuracy": 0.8439716312056738,
+    "macro_f1": 0.8419723424121159,
+    "confusion_matrix": [
+        [
+            161,
+            6,
+            10,
+            8
+        ],
+        [
+            8,
+            161,
+            9,
+            8
+        ],
+        [
+            9,
+            8,
+            153,
+            16
+        ],
+        [
+            4,
+            10,
+            14,
+            120
+        ]
+    ],
+    "labels": [
+        "comp.graphics",
+        "rec.sport.baseball",
+        "sci.med",
+        "talk.politics.misc"
+    ]
+}
